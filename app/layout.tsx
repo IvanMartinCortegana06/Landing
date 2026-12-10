@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
@@ -27,12 +26,11 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      suppressHydrationWarning
-      className={cn("antialiased", "font-sans", inter.variable, montserrat.variable)}
+      className={cn("dark", "antialiased", "font-sans", inter.variable, montserrat.variable)}
     >
       <body>
         {/* La marca PIPEROS es oscura por diseño: fondo negro y acento amarillo */}
-        <ThemeProvider forcedTheme="dark">{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   )
