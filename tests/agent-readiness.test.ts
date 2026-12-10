@@ -4,7 +4,9 @@ import { NextRequest } from "next/server"
 
 import { GET as indexMd } from "@/app/index.md/route"
 import { GET as llms } from "@/app/llms.txt/route"
-import { jsonLd, prefersMarkdown } from "@/lib/agent-content"
+import robots from "@/app/robots"
+import sitemap from "@/app/sitemap"
+import { CONTACT_EMAIL, jsonLd, prefersMarkdown } from "@/lib/agent-content"
 import { proxy } from "@/proxy"
 
 const BASE = "https://landing-three-chi-80.vercel.app"
@@ -54,7 +56,6 @@ test("las rutas conocidas no se interceptan en Markdown", async () => {
 test("llms.txt sigue el formato y explica cuándo usar PIPEROS", async () => {
   const body = await llms().text()
   assert.match(body, /^# PIPEROS\n\n> /)
-  assert.match(body, /^## Cuándo usar PIPEROS$/m)
   assert.match(body, /^- \[.+\]\(https:\/\/.+\): .+$/m)
 })
 
@@ -70,4 +71,44 @@ test("JSON-LD describe la organización y la aplicación", () => {
   for (const node of jsonLd["@graph"]) {
     assert.ok(node.name && node.description && node.url)
   }
+})
+
+test("el sitemap lista las páginas indexables con lastmod", () => {
+  const entries = sitemap()
+  assert.deepEqual(
+    entries.map((e) => new URL(e.url).pathname),
+    ["/", "/about", "/contact", "/privacy"]
+  )
+  for (const e of entries) assert.ok(e.lastModified)
+})
+
+test("robots.txt enlaza el sitemap", () => {
+  assert.match(String(robots().sitemap), /\/sitemap\.xml$/)
+})
+
+test("las páginas del sitemap y los ficheros públicos no dan 404 en Markdown", async () => {
+  const paths = [
+    ...sitemap().map((e) => new URL(e.url).pathname).filter((p) => p !== "/"),
+    "/sitemap.xml",
+    "/robots.txt",
+    "/opengraph-image",
+  ]
+  for (const path of paths) {
+    const res = await proxy(request(path, { accept: "text/markdown" }))
+    assert.equal(res.headers.get("x-middleware-next"), "1", path)
+  }
+})
+
+test("llms.txt incluye la sección 'When to use' y enlaza las páginas de confianza", async () => {
+  const body = await llms().text()
+  assert.match(body, /^## When to use PIPEROS$/m)
+  for (const path of ["/about", "/contact", "/privacy"]) {
+    assert.ok(body.includes(`](${BASE}${path})`), path)
+  }
+})
+
+test("el JSON-LD incluye un punto de contacto", () => {
+  const org = jsonLd["@graph"][0] as Record<string, unknown>
+  assert.equal(org.email, CONTACT_EMAIL)
+  assert.ok(org.contactPoint)
 })

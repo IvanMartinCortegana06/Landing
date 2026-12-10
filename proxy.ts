@@ -43,7 +43,17 @@ async function inlineScripts(html: string, request: NextRequest) {
 
 // Agentes que piden Accept: text/markdown reciben la landing en Markdown y
 // un 404 en Markdown para rutas que no existen. El resto sigue su curso.
-const KNOWN_PATHS = ["/llms.txt", "/index.md", "/favicon.ico"]
+const KNOWN_PATHS = [
+  "/llms.txt",
+  "/index.md",
+  "/favicon.ico",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/sitemap.xml",
+  "/robots.txt",
+  "/opengraph-image",
+]
 
 function markdownResponse(request: NextRequest) {
   const { pathname } = request.nextUrl

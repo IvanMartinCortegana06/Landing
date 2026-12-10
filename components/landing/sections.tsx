@@ -15,6 +15,7 @@ import {
   Trophy,
   UserRound,
 } from "lucide-react"
+import Link from "next/link"
 
 import { DonationPicker } from "@/components/landing/donation-picker"
 import { Flows } from "@/components/landing/flows"
@@ -556,10 +557,13 @@ function SiteFooter() {
           <p className="mt-2">El escaparate para el talento emergente.</p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2">
-          <a href="#funciones" className="hover:text-foreground">Funciones</a>
-          <a href="#rankings" className="hover:text-foreground">Rankings</a>
-          <a href="#hoja-de-ruta" className="hover:text-foreground">Hoja de ruta</a>
-          <a href="#apoyar" className="hover:text-foreground">Donaciones</a>
+          <Link href="/#funciones" className="hover:text-foreground">Funciones</Link>
+          <Link href="/#rankings" className="hover:text-foreground">Rankings</Link>
+          <Link href="/#hoja-de-ruta" className="hover:text-foreground">Hoja de ruta</Link>
+          <Link href="/#apoyar" className="hover:text-foreground">Donaciones</Link>
+          <Link href="/about" className="hover:text-foreground">Sobre nosotros</Link>
+          <Link href="/contact" className="hover:text-foreground">Contacto</Link>
+          <Link href="/privacy" className="hover:text-foreground">Privacidad</Link>
         </nav>
         <p>© 2026 PIPEROS · Iván Martín Cortegana</p>
       </div>
