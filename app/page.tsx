@@ -12,10 +12,17 @@ import {
   Support,
 } from "@/components/landing/sections"
 import { SiteHeader } from "@/components/landing/site-header"
+import { jsonLd } from "@/lib/agent-content"
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <SiteHeader />
       <main>
         <Hero />

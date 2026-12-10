@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
+import { PRODUCT_KEYWORDS, SITE_DESCRIPTION, SITE_URL } from "@/lib/agent-content"
 import { cn } from "@/lib/utils";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
@@ -14,8 +15,12 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: "PIPEROS · El escaparate para el talento emergente",
-  description:
-    "Plataforma gratuita para estudiantes de cine: sube tus cortos, crea tu portafolio y recibe reseñas técnicas de una comunidad que habla tu idioma.",
+  description: SITE_DESCRIPTION,
+  keywords: PRODUCT_KEYWORDS,
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    types: { "text/markdown": "/index.md" },
+  },
 }
 
 export default function RootLayout({
