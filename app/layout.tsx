@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Inter, Montserrat } from "next/font/google"
+import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -12,10 +12,6 @@ const montserrat = Montserrat({
   variable: "--font-display",
 })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
 
 export const metadata: Metadata = {
   title: "PIPEROS · El escaparate para el talento emergente",
@@ -32,7 +28,7 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable, montserrat.variable)}
+      className={cn("antialiased", "font-sans", inter.variable, montserrat.variable)}
     >
       <body>
         {/* La marca PIPEROS es oscura por diseño: fondo negro y acento amarillo */}
